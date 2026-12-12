@@ -21,18 +21,6 @@ class BrickerViewModel(application: Application) : AndroidViewModel(application)
             initialValue = emptyList()
         )
 
-    fun brickThese(brickList: List<String>) {
-        if (brickList.isNotEmpty()) {
-            viewModelScope.launch {
-                brickList.forEach { pkg ->
-                    repository.saveBrickDetails(
-                        BrickDetails(name = "Reddit", thePackage = pkg, enabled = true)
-                    )
-                }
-            }
-        }
-    }
-
     fun saveBrickDetails(details: BrickDetails) {
         viewModelScope.launch {
             repository.saveBrickDetails(details)

@@ -8,6 +8,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import net.aucutt.brick.utils.getInstalledApps
 
 @Database(entities = [BrickDetails::class], version = 1, exportSchema = false)
 abstract class BrickDatabase : RoomDatabase() {
@@ -29,6 +30,7 @@ abstract class BrickDatabase : RoomDatabase() {
             BrickDetails(name = "Snapchat", thePackage = "com.snapchat.android", enabled = false)
         )
 
+
         fun getDatabase(context: Context): BrickDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -40,6 +42,7 @@ abstract class BrickDatabase : RoomDatabase() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)
                         CoroutineScope(Dispatchers.IO).launch {
+                           // INSTANCE?.brickDao()?.insertAll(getInstalledApps(context))
                             INSTANCE?.brickDao()?.insertAll(PREPOPULATED_APPS)
                         }
                     }
