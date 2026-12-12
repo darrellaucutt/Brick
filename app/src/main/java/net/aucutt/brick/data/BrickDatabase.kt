@@ -42,8 +42,7 @@ abstract class BrickDatabase : RoomDatabase() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)
                         CoroutineScope(Dispatchers.IO).launch {
-                           // INSTANCE?.brickDao()?.insertAll(getInstalledApps(context))
-                            INSTANCE?.brickDao()?.insertAll(PREPOPULATED_APPS)
+                            INSTANCE?.brickDao()?.insertAll(getInstalledApps(context))
                         }
                     }
                 })

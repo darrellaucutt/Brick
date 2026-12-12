@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -90,7 +91,13 @@ fun BrickOptions(
                 HorizontalDivider(thickness = 2.dp)
             }
         }
+        Button(
+            onClick = {}
+        ) {
+            Text( "Refresh apps ")
+        }
     }
+
 }
 
 @Preview 
