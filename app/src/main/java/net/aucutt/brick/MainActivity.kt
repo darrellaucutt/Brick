@@ -13,7 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,12 +64,30 @@ fun BrickOptions(
     Column(
         modifier = modifier.padding(all = 16.dp)
     ) {
-        Text(
-            text = "I am going to brick these apps",
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(bottom = 16.dp)
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp)
+        ) {
+            Text(
+                text = "I am going to brick your apps",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight(300),
+                modifier = Modifier.weight(1f)
+            )
 
+            IconButton(
+                onClick = {
+                    viewModel.purgeAndRebuildDatabase()
+                }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Refresh,
+                    contentDescription = "Refresh installed apps"
+                )
+            }
+        }
         LazyColumn(
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -90,11 +112,6 @@ fun BrickOptions(
                 }
                 HorizontalDivider(thickness = 2.dp)
             }
-        }
-        Button(
-            onClick = {}
-        ) {
-            Text( "Refresh apps ")
         }
     }
 

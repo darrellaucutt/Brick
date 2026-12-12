@@ -24,6 +24,9 @@ interface BrickDao {
 
     @Query("DELETE FROM brick_details WHERE thePackage = :thePackage")
     suspend fun deleteByPackage(thePackage: String)
+
+    @Query("DELETE FROM brick_details")
+    suspend fun purgeDatabase()
 }
 
 interface BrickRepository {
@@ -31,6 +34,8 @@ interface BrickRepository {
     suspend fun saveBrickDetails(details: BrickDetails)
     suspend fun updateEnabled(packageName: String, enabled: Boolean)
     suspend fun deleteBrickDetails(packageName: String)
+    suspend fun purgeDatabase()
+    suspend fun insertAll(apps: List<BrickDetails>)
 }
 
 @Entity(tableName = "brick_details")

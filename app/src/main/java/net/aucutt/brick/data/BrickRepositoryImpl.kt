@@ -20,4 +20,12 @@ class BrickRepositoryImpl(
     override suspend fun deleteBrickDetails(packageName: String) {
         brickDao.deleteByPackage(packageName)
     }
+
+    override suspend fun purgeDatabase() {
+       brickDao.purgeDatabase()
+    }
+
+    override suspend fun insertAll(apps: List<BrickDetails>) {
+        brickDao.insertAll(apps)
+    }
 }

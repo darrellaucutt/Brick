@@ -19,6 +19,8 @@ abstract class BrickDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: BrickDatabase? = null
 
+        //not used, but if ever take this into prod, I will have to get away from
+        //"android.permission.QUERY_ALL_PACKAGES" I would need a list of apps.
         val PREPOPULATED_APPS = listOf(
             BrickDetails(name = "Reddit", thePackage = "com.reddit.frontpage", enabled = false),
             BrickDetails(name = "Facebook", thePackage = "com.facebook.katana", enabled = false),
