@@ -3,6 +3,7 @@ package net.aucutt.brick
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -33,6 +34,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import net.aucutt.brick.data.BrickerViewModel
 import net.aucutt.brick.ui.theme.BrickTheme
+import net.aucutt.brick.utils.INTENT_TAG
+import net.aucutt.brick.utils.LOG_TAG
 import net.aucutt.brick.utils.isAccessibilityServiceEnabled
 
 class MainActivity : ComponentActivity() {
@@ -42,10 +45,13 @@ class MainActivity : ComponentActivity() {
         if (!isAccessibilityServiceEnabled(this)) {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
+        if( intent.getBooleanExtra(INTENT_TAG, false)) {
+            Log.d(LOG_TAG, "Launched as a blocker!")
+        }
         setContent {
             BrickTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    BrickOptions(
+                    BrickOptionsScreen(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -55,7 +61,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun BrickOptions(
+fun BrickOptionsScreen(
     modifier: Modifier = Modifier,
     viewModel: BrickerViewModel = viewModel()
 ) {
@@ -119,6 +125,6 @@ fun BrickOptions(
 
 @Preview 
 @Composable
-fun BrickOptionsPreview() {
-    BrickOptions()
+fun BrickOptionsScreenPreview() {
+    BrickOptionsScreen()
 }

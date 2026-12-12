@@ -49,3 +49,6 @@ fun getInstalledApps(context: Context): List<BrickDetails> {
         .distinctBy { it.thePackage } // Remove duplicate launcher activities
         .sortedBy { it.name.lowercase() } // Sort alphabetically A-Z
 }
+
+const val INTENT_TAG = "Blocker"
+const val LOG_TAG = "Brick"

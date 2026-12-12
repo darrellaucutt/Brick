@@ -44,7 +44,7 @@ class BrickerViewModel(application: Application) : AndroidViewModel(application)
     fun purgeAndRebuildDatabase() {
         viewModelScope.launch {
             repository.purgeDatabase()
-            //TODO Insert all should keep the flag if it exists. 
+            //TODO Insert all should keep the flag if it exists.
             repository.insertAll( getInstalledApps( application))
         }
     }

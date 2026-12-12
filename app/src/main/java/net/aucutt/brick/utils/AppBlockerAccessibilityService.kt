@@ -1,10 +1,12 @@
 package net.aucutt.brick.utils
 import android.accessibilityservice.AccessibilityService
+import android.content.Intent
 import android.view.accessibility.AccessibilityEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import net.aucutt.brick.MainActivity
 import net.aucutt.brick.data.BrickDatabase
 import net.aucutt.brick.data.BrickRepository
 import net.aucutt.brick.data.BrickRepositoryImpl
@@ -41,6 +43,11 @@ class AppBlockerAccessibilityService : AccessibilityService() {
 
             if (blockedPackages.contains(packageName)) {
                 performGlobalAction(GLOBAL_ACTION_HOME)
+                val myIntent = Intent( this, MainActivity::class.java).apply {
+                    putExtra( INTENT_TAG, true)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                startActivity(myIntent)
             }
         }
     }
