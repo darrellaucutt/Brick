@@ -1,6 +1,7 @@
 package net.aucutt.brick.utils
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
+import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +16,6 @@ class AppBlockerAccessibilityService : AccessibilityService() {
 
     private lateinit var repository: BrickRepository
     private val serviceScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-
     private var blockedPackages = setOf<String>()
 
     override fun onCreate() {
@@ -42,15 +42,18 @@ class AppBlockerAccessibilityService : AccessibilityService() {
             val packageName = event.packageName?.toString() ?: return
 
             if (blockedPackages.contains(packageName)) {
-                performGlobalAction(GLOBAL_ACTION_HOME)
+//                performGlobalAction(GLOBAL_ACTION_HOME)
+
                 val myIntent = Intent( this, MainActivity::class.java).apply {
                     putExtra( INTENT_TAG, true)
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK  or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 }
+                Log.d( LOG_TAG, " Accessibility service wants to launch the app ")
                 startActivity(myIntent)
             }
         }
     }
+
 
     override fun onInterrupt() {
         // Required by AccessibilityService; called if the system interrupts your service
