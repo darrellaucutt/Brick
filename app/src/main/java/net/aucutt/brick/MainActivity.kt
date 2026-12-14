@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,10 +20,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -40,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import net.aucutt.brick.data.BrickerViewModel
 import net.aucutt.brick.ui.theme.BrickTheme
+import net.aucutt.brick.utils.BLOCKED_APP
 import net.aucutt.brick.utils.INTENT_TAG
 import net.aucutt.brick.utils.LOG_TAG
 import net.aucutt.brick.utils.isAccessibilityServiceEnabled
@@ -57,10 +59,19 @@ class MainActivity : ComponentActivity() {
         setContent {
             BrickTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    BrickOptionsScreen(
-                        modifier = Modifier.padding(innerPadding),
-                        launchedAsBlocker = intent.getBooleanExtra(INTENT_TAG, false)
-                    )
+                    if ( intent.getBooleanExtra(INTENT_TAG, false)) {
+                        BrickBlockScreen(
+                            modifier = Modifier.padding(innerPadding),
+                            blockedApp = intent.getStringExtra(BLOCKED_APP)
+                        )
+                    } else {
+                        BrickOptionsScreen(
+                            modifier = Modifier.padding(innerPadding),
+                            launchedAsBlocker = intent.getBooleanExtra(INTENT_TAG, false),
+                            blockedApp = intent.getStringExtra(BLOCKED_APP)
+                        )
+                    }
+
                 }
             }
         }
@@ -71,7 +82,8 @@ class MainActivity : ComponentActivity() {
 fun BrickOptionsScreen(
     modifier: Modifier = Modifier,
     viewModel: BrickerViewModel = viewModel(),
-    launchedAsBlocker : Boolean = false
+    launchedAsBlocker : Boolean = false,
+    blockedApp : String? = null
 ) {
 
     val brickList by viewModel.brickDetailsList.collectAsStateWithLifecycle()
@@ -129,8 +141,8 @@ fun BrickOptionsScreen(
             }
         }
         if (launchedAsBlocker) {
-            Log.d(LOG_TAG, " launched as a blocker")
-            ShowDialog()
+            Log.d(LOG_TAG, " launched as a blocker $blockedApp")
+            ShowDialog(blockedApp)
         } else {
             Log.d(LOG_TAG, " Launched from the launcher")
         }
@@ -139,10 +151,15 @@ fun BrickOptionsScreen(
 }
 
 @Composable
-fun ShowDialog() {
+fun ShowDialog(
+    appName : String?  = "The app") {
+
     AlertDialog(
-        onDismissRequest = {  },
-        title = { Text("Hello") },
+        onDismissRequest = {
+           // performGlobalAction(GLOBAL_ACTION_HOME)
+            Log.d(LOG_TAG, "The dismiss request")
+        },
+        title = { Text("$appName was bricked!") },
         text = {
             Image(
                 painter = painterResource(R.drawable.santa_brick),
@@ -154,14 +171,42 @@ fun ShowDialog() {
             )
         },
         confirmButton = {
-            TextButton(onClick = {  }) {
+            TextButton(onClick = {  Log.d(LOG_TAG, "Clicked on ok")}) {
                 Text("OK")
             }
         }
     )
 }
-@Preview 
+
+
 @Composable
-fun BrickOptionsScreenPreview() {
-    BrickOptionsScreen()
+fun BrickBlockScreen(
+    modifier: Modifier = Modifier,
+    blockedApp: String? = "App") {
+    Column(
+        modifier = modifier.padding(all = 16.dp)
+    ) {
+        Row {
+            Text(
+                text = "$blockedApp was bricked"
+            )
+        }
+        Row {
+            Image(
+                painter = painterResource(R.drawable.santa_brick),
+                contentDescription = "Dude with brick",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight(),
+                contentScale = ContentScale.Fit
+            )
+        }
+    }
+}
+@Preview(showBackground = true)
+@Composable
+fun BrickBlockScreenPreview() {
+    BrickTheme {
+        BrickBlockScreen(blockedApp = "Reddit")
+    }
 }

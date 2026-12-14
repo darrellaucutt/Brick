@@ -52,3 +52,5 @@ fun getInstalledApps(context: Context): List<BrickDetails> {
 
 const val INTENT_TAG = "Blocker"
 const val LOG_TAG = "Brick"
+
+const val BLOCKED_APP = "blocked_app"
