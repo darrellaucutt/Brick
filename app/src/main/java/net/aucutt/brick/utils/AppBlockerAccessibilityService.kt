@@ -43,8 +43,7 @@ class AppBlockerAccessibilityService : AccessibilityService() {
             val packageName = event.packageName?.toString() ?: return
             val blockedPackage = blockedPackages.filter{it.thePackage == packageName}
             if (blockedPackage.isNotEmpty())  {
-             // performGlobalAction(GLOBAL_ACTION_HOME)  //vestige of original implementation
-                val myIntent = Intent( this, MainActivity::class.java).apply {
+                 val myIntent = Intent( this, MainActivity::class.java).apply {
                     putExtra( INTENT_TAG, true)
                     putExtra( BLOCKED_APP, blockedPackage.first().name)
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK  or Intent.FLAG_ACTIVITY_CLEAR_TOP)

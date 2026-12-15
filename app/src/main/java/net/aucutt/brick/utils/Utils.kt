@@ -21,7 +21,6 @@ fun isAccessibilityServiceEnabled(context: Context): Boolean {
 fun getInstalledApps(context: Context): List<BrickDetails> {
     val pm = context.packageManager
 
-    // Create an intent to find apps that appear in the Launcher
     val mainIntent = Intent(Intent.ACTION_MAIN, null).apply {
         addCategory(Intent.CATEGORY_LAUNCHER)
     }

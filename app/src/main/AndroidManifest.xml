@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- This line will get me flagged if ever submit to the play store, but my current implementation depends on it-->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
 
@@ -18,7 +17,6 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
             android:theme="@style/Theme.Brick"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
