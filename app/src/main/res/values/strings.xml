@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Brick your Apps</string>
+    <string name="bricked_message">%1$s was bricked. Launch %2$s to change settings.</string>
+    <string name="brick_info">I am going to brick your apps</string>
 </resources>

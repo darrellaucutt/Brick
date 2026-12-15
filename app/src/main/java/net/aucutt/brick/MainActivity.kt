@@ -13,13 +13,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -27,13 +25,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -67,8 +65,6 @@ class MainActivity : ComponentActivity() {
                     } else {
                         BrickOptionsScreen(
                             modifier = Modifier.padding(innerPadding),
-                            launchedAsBlocker = intent.getBooleanExtra(INTENT_TAG, false),
-                            blockedApp = intent.getStringExtra(BLOCKED_APP)
                         )
                     }
 
@@ -82,8 +78,6 @@ class MainActivity : ComponentActivity() {
 fun BrickOptionsScreen(
     modifier: Modifier = Modifier,
     viewModel: BrickerViewModel = viewModel(),
-    launchedAsBlocker : Boolean = false,
-    blockedApp : String? = null
 ) {
 
     val brickList by viewModel.brickDetailsList.collectAsStateWithLifecycle()
@@ -98,7 +92,7 @@ fun BrickOptionsScreen(
                 .padding(bottom = 16.dp)
         ) {
             Text(
-                text = "I am going to brick your apps",
+                text = stringResource(R.string.brick_info),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight(300),
                 modifier = Modifier.weight(1f)
@@ -140,44 +134,9 @@ fun BrickOptionsScreen(
                 HorizontalDivider(thickness = 2.dp)
             }
         }
-        if (launchedAsBlocker) {
-            Log.d(LOG_TAG, " launched as a blocker $blockedApp")
-            ShowDialog(blockedApp)
-        } else {
-            Log.d(LOG_TAG, " Launched from the launcher")
-        }
     }
 
 }
-
-@Composable
-fun ShowDialog(
-    appName : String?  = "The app") {
-
-    AlertDialog(
-        onDismissRequest = {
-           // performGlobalAction(GLOBAL_ACTION_HOME)
-            Log.d(LOG_TAG, "The dismiss request")
-        },
-        title = { Text("$appName was bricked!") },
-        text = {
-            Image(
-                painter = painterResource(R.drawable.santa_brick),
-                contentDescription = "Description of the image",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(180.dp),
-                contentScale = ContentScale.Fit
-            )
-        },
-        confirmButton = {
-            TextButton(onClick = {  Log.d(LOG_TAG, "Clicked on ok")}) {
-                Text("OK")
-            }
-        }
-    )
-}
-
 
 @Composable
 fun BrickBlockScreen(
@@ -188,7 +147,9 @@ fun BrickBlockScreen(
     ) {
         Row {
             Text(
-                text = "$blockedApp was bricked"
+                text = stringResource(R.string.bricked_message, blockedApp ?: "App",
+                    stringResource(R.string.app_name)),
+                style = MaterialTheme.typography.titleLarge,
             )
         }
         Row {

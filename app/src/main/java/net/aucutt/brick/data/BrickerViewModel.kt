@@ -23,21 +23,9 @@ class BrickerViewModel(application: Application) : AndroidViewModel(application)
             initialValue = emptyList()
         )
 
-    fun saveBrickDetails(details: BrickDetails) {
-        viewModelScope.launch {
-            repository.saveBrickDetails(details)
-        }
-    }
-
     fun updateEnabled(packageName: String, enabled: Boolean) {
         viewModelScope.launch {
             repository.updateEnabled(packageName, enabled)
-        }
-    }
-
-    fun deleteBrickDetails(packageName: String) {
-        viewModelScope.launch {
-            repository.deleteBrickDetails(packageName)
         }
     }
 
